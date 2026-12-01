@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.BUILD="23";</script>
+<script>window.BUILD="24";</script>
 <title>Abide Youth</title>
 <meta name="theme-color" content="#07080d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -882,7 +882,7 @@ function vLeaders(){
         <span class="mark mono"></span>
         <b>${esc(l.name)}</b><span class="r">${esc(l.role)}</span>
       </article>`; }).join("")}</div>
-    ${DATA.leaders.some(l => !l.photo) ? `<p class="hint">${esc((DATA.home || {})["leaders note"] || "Headshots coming soon")}</p>` : ""}
+    ${(DATA.home || {})["leaders note"] ? `<p class="hint">${esc(DATA.home["leaders note"])}</p>` : DATA.leaders.some(l => !l.photo) ? `<p class="hint">Headshots coming soon</p>` : ""}
   </section>`;
 }
 
